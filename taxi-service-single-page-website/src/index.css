@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Respect iOS notch/home indicator for the floating mobile bar */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Prevent iOS from auto-zooming on form fields */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: inherit;
+  }
+}
+
+.taxi-hero-image {
+  animation: hero-zoom 18s ease-out forwards;
+}
+
+.taxi-reveal {
+  animation: reveal-up 0.8s ease-out both;
+}
+
+.taxi-delay-1 {
+  animation-delay: 0.14s;
+}
+
+.taxi-delay-2 {
+  animation-delay: 0.28s;
+}
+
+.taxi-delay-3 {
+  animation-delay: 0.42s;
+}
+
+.taxi-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.taxi-button::after {
+  animation: button-sweep 2.8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  content: "";
+  inset: 0 auto 0 -60%;
+  position: absolute;
+  width: 50%;
+}
+
+.taxi-confirm {
+  animation: confirm-in 0.45s ease-out both;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes button-sweep {
+  0%,
+  45% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .taxi-hero-image,
+  .taxi-reveal,
+  .taxi-button::after,
+  .taxi-confirm {
+    animation: none;
+  }
+}
